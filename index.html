@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d18" />
+    <meta name="description" content="Codex Link — a local-first desktop workspace for Codex." />
+    <title>Codex Link</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar glass">
+        <div class="brand"><div class="brand-mark">C</div><div><strong>Codex Link</strong><small>LOCAL WORKSPACE</small></div></div>
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
+        <button class="nav-item" data-view="projects"><span>▦</span> Projects</button>
+        <button class="nav-item" data-view="sessions"><span>⌘</span> Sessions</button>
+        <button class="nav-item" data-view="activity"><span>◷</span> Activity</button>
+        <div class="sidebar-bottom"><div class="connection-card"><span class="status-dot"></span><div><b>Local runtime</b><small id="runtime-label">Checking…</small></div></div><button class="nav-item" data-view="settings"><span>⚙</span> Settings</button></div>
+      </aside>
+      <main class="main">
+        <header class="topbar"><div><span class="eyebrow">LINUX DESKTOP / DEV BUILD 01</span><h1 id="page-title">Overview</h1></div><div class="top-actions"><span class="local-pill"><i></i> LOCAL FIRST</span><button class="avatar" title="Codex Link">CL</button></div></header>
+        <section class="welcome glass"><div class="welcome-copy"><span class="eyebrow">YOUR DEVELOPMENT SPACE</span><h2>Build something<br/><em>remarkable.</em></h2><p>One focused workspace for your Codex projects, sessions and activity.</p><div class="welcome-actions"><button class="primary" id="connect-btn">Check Codex CLI <span>↗</span></button><button class="secondary" id="projects-btn">Explore workspace</button></div></div><div class="orb-wrap"><div class="orb"><div class="orb-core">C</div></div><div class="orb-caption">CODEX LINK <span>•</span> LOCAL NODE</div></div></section>
+        <section class="section-head"><div><span class="eyebrow">AT A GLANCE</span><h2>Workspace status</h2></div><span class="muted" id="last-check">Not checked yet</span></section>
+        <section class="stats-grid"><article class="stat glass"><span class="stat-icon">⌘</span><small>CODEX CLI</small><strong id="codex-status">Unknown</strong><span class="stat-note" id="codex-version">Check your installation</span></article><article class="stat glass"><span class="stat-icon">▦</span><small>PROJECTS</small><strong>0</strong><span class="stat-note">Workspace setup next</span></article><article class="stat glass"><span class="stat-icon">◷</span><small>ACTIVE SESSIONS</small><strong>0</strong><span class="stat-note">Session engine planned</span></article><article class="stat glass"><span class="stat-icon">◇</span><small>BRIDGE</small><strong>Not connected</strong><span class="stat-note">Separate integration required</span></article></section>
+        <section class="lower-grid"><article class="panel glass"><div class="panel-head"><div><span class="eyebrow">GET STARTED</span><h2>Next steps</h2></div><span class="step-count">01 / 04</span></div><div class="step"><span class="step-number">01</span><div><b>Check your Codex CLI</b><p>Confirm that Codex is installed and available on this device.</p></div><span class="step-state">NOW</span></div><div class="step"><span class="step-number">02</span><div><b>Choose a workspace</b><p>Pick the folder Codex Link is allowed to work in.</p></div><span class="step-state pending">NEXT</span></div><div class="step"><span class="step-number">03</span><div><b>Connect App Server</b><p>Use the official local JSONL protocol.</p></div><span class="step-state pending">PLANNED</span></div></article><article class="panel glass"><div class="panel-head"><div><span class="eyebrow">SYSTEM NOTES</span><h2>Integration status</h2></div><span class="pulse"></span></div><div class="note-row"><span class="note-icon">✓</span><div><b>Linux-first foundation</b><p>Tauri 2 desktop shell and glass UI.</p></div></div><div class="note-row"><span class="note-icon">◌</span><div><b>Codex App Server</b><p>Process manager and JSON-RPC client are next.</p></div></div><div class="note-row"><span class="note-icon">◌</span><div><b>ChatGPT bridge</b><p>Not automatic; requires a separate opt-in integration.</p></div></div></article></section>
+        <footer>CODEX LINK <span>•</span> EARLY DEVELOPMENT <span class="footer-right">Built for local control.</span></footer>
+      </main>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
