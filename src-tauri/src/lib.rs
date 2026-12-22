@@ -61,7 +61,7 @@ fn stop_codex_server(state: State<'_, ServerState>) -> Result<(), String> {
     if let Some(mut child) = guard.take() {
         match child.try_wait() {
             Ok(Some(_)) => Ok(()),
-            Ok(None) => child.kill().map_err(|error| format!("Could not stop App Server: {error}")),
+            Ok(None) => child.kill().and_then(|_| child.wait()).map(|_| ()).map_err(|error| format!("Could not stop App Server: {error}")),
             Err(error) => Err(format!("Could not inspect App Server: {error}")),
         }
     } else {
