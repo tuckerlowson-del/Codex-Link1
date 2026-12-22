@@ -37,7 +37,7 @@ jobs:
       - name: Build Linux packages
         run: npm run tauri build -- --bundles appimage,deb
 
-      - name: Upload Linux packages
+      - name: Upload Linux packages as workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: codex-link-linux
@@ -47,10 +47,17 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      # Publish every successful non-PR build to the rolling Latest release.
+      # Future platform jobs can add their EXE/APK paths to this same release step.
+      - name: Publish executable packages to GitHub Releases
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: latest
+          name: Latest successful build
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          overwrite_files: true
           generate_release_notes: true
           files: |
             src-tauri/target/release/bundle/appimage/*.AppImage
