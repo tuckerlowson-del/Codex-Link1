@@ -1,94 +1,56 @@
 # Codex Link
 
-A lightweight, glass-style desktop companion for working with Codex on Linux. The first milestone targets Linux Mint and other Linux desktops; an Android companion is planned for a later release.
+Codex Link is a local-first Linux desktop companion for Codex, built with Tauri 2, Rust, Vite and vanilla JavaScript. Dev Build V3 adds a real local Codex App Server connection, JSON-RPC initialization, live session events, explicit task handoff, scoped workspace browsing, file previews, Git diff viewing and server-initiated approvals.
 
-> **Status:** early development scaffold. The UI and project structure are being established first. The live Codex App Server connection, approvals, file operations, and ChatGPT bridge are not yet implemented.
+## Dev Build V3
 
-## Goals
+- Launches codex app-server --listen stdio:// and performs the JSON-RPC initialize handshake.
+- Creates and resumes threads, starts turns, lists sessions and streams App Server notifications.
+- Accepts a task brief pasted from ChatGPT and sends it to the active Codex thread.
+- Lets the user select a local workspace, browse files and inspect UTF-8 text previews (1 MB limit).
+- Displays tracked Git working-tree changes.
+- Displays command execution, file-change and permission approval requests and sends decisions back to Codex.
+- Uses local stdio and does not open a LAN listener by default.
 
-- Provide a focused desktop workspace for Codex sessions.
-- Connect to the official `codex app-server` process over local standard input/output (stdio), rather than scraping terminal text.
-- Stream session events and show task/activity state.
-- Keep workspace access explicit and require approval for sensitive actions.
-- Keep the app local-first; do not expose a network listener by default.
-- Plan an Android companion after the Linux desktop foundation is stable.
+## ChatGPT integration boundary
 
-## Important integration boundary
+Codex Link cannot automatically read a user's active ChatGPT conversation or account session. Dev Build V3 provides an explicit copy/paste handoff from ChatGPT into Codex Link. Automatic account-level handoff requires a separate supported integration, authentication and appropriate product access. The app must not imply that this automatic bridge exists.
 
-The Codex App Server can manage local Codex sessions. It does **not** automatically connect this app to a particular ChatGPT conversation. A separate, explicitly configured bridge or supported API integration will be needed for that capability. Codex Link must never claim that a ChatGPT chat can control a local CLI unless that bridge is actually configured and working.
+## Safety and filesystem scope
 
-## Planned milestones
+- The user selects the workspace folder explicitly.
+- File browsing and previews are read-only.
+- Canonical path checks block traversal and symlink escapes outside the selected workspace.
+- File previews are limited to 1 MB and directory listings to 500 entries.
+- Codex command and file-change approvals are forwarded from App Server to the approval centre.
+- Codex's own sandbox and approval policy remain authoritative.
+- No network listener is exposed by default.
 
-1. **Foundation:** Tauri 2 + Vite UI, glass dashboard, project navigation, lightweight shell.
-2. **Codex connection:** spawn `codex app-server`, perform the JSON-RPC initialization handshake, parse newline-delimited JSON messages, and surface notifications.
-3. **Workspace:** project selection, file tree, read-only code viewer, diffs, and task history.
-4. **Safe actions:** explicit approval UI, scoped workspace permissions, and clear command/action logs.
-5. **ChatGPT bridge:** separate opt-in integration with documented authentication and clear limits.
-6. **Android companion:** remote companion only after a secure pairing and transport design is reviewed.
+## Technology
 
-## Tech stack
+- Tauri 2 / Rust native process integration
+- Codex App Server JSON-RPC over newline-delimited JSON on stdio
+- Vite + vanilla JavaScript
+- CSS Liquid Glass interface
 
-- Tauri 2 (desktop shell)
-- Rust (native process and filesystem integration)
-- Vite + vanilla JavaScript (frontend)
-- CSS glassmorphism UI
+## Linux build
 
-## Linux development prerequisites
+Install Node.js/npm, Rust/Cargo and the Linux dependencies required by Tauri 2. See the Tauri Linux prerequisites at https://v2.tauri.app/start/prerequisites/#linux.
 
-Install Node.js/npm, Rust/Cargo, and the Linux packages required by Tauri 2. On Debian/Ubuntu-based systems, the package list is documented in the [Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/#linux).
+Run npm install, then npm run tauri dev.
 
-Check your tools:
+Create Linux packages with npm run tauri build -- --bundles appimage,deb.
 
-```bash
-node --version
-npm --version
-rustc --version
-cargo --version
-```
-
-Install frontend dependencies and start the desktop development build:
-
-```bash
-npm install
-npm run tauri dev
-```
-
-If you are using Linux Mint, open a terminal in the cloned repository directory before running these commands.
-
-## Project layout
-
-```text
-codex-link/
-├── index.html
-├── package.json
-├── vite.config.js
-├── src/
-│   ├── main.js
-│   └── styles.css
-└── src-tauri/
-    ├── Cargo.toml
-    ├── build.rs
-    ├── tauri.conf.json
-    └── src/
-        ├── lib.rs
-        └── main.rs
-```
+GitHub Actions publishes AppImage and Debian packages to the rolling Latest release:
+https://github.com/tuckerlowson-del/Codex-Link1/releases/tag/latest
 
 ## Current limitations
 
-- The initial dashboard is a UI foundation, not a finished Codex client.
-- The Connect control is not a working App Server connection until the Rust process manager and JSON-RPC client are implemented.
-- No ChatGPT conversation bridge is included yet.
-- No Android app is included in this Linux-first milestone.
+- ChatGPT handoff is explicit copy/paste, not automatic account integration.
+- Workspace previews are read-only. Codex performs edits through its own App Server tools and approval/sandbox rules.
+- Git diff currently displays tracked changes; untracked files are visible in the explorer but are not included in the diff.
+- This build targets Linux desktop. Android companion support is not included.
 
-## Security principles
+## Project
 
-- Spawn the Codex process locally over stdio; do not open a LAN port by default.
-- Never place API keys or other secrets in frontend code, logs, or committed files.
-- Restrict filesystem operations to a user-selected workspace.
-- Ask for explicit approval before sensitive operations.
-- Treat all model- and tool-provided content as untrusted input.
-
-## License
-
-License to be selected before the first public release.
+GitHub: https://github.com/tuckerlowson-del/Codex-Link1

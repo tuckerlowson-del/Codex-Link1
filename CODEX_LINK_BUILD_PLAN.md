@@ -1,40 +1,27 @@
-# Codex Link — implementation plan
+# Codex Link — Dev Build V3
 
-## Current milestone: Linux desktop foundation
+## Included in this build
 
-- [x] Public GitHub repository
-- [x] Project README and architecture boundaries
-- [x] Tauri 2 + Vite scaffold
-- [x] Glass-style overview dashboard
-- [x] Native command to detect the Codex CLI
-- [ ] Build and test on Linux Mint
-- [ ] Add workspace folder selection with explicit scope
+- Tauri 2 + Vite desktop foundation and Liquid Glass UI
+- Codex CLI detection
+- Local Codex App Server process manager over stdio
+- JSON-RPC initialize handshake and request/response correlation
+- Thread creation, resume, listing and turn start
+- App Server notification streaming to the frontend
+- ChatGPT task handoff through explicit copy/paste
+- Explicit workspace selection and scoped file browsing
+- Read-only UTF-8 file previews with a 1 MB limit
+- Tracked Git working-tree diff viewer
+- Server-initiated command, file-change and permission approval UI
+- Local-only transport; no default LAN listener
+- Version 0.3.0
 
-## Next: Codex App Server
+## Boundaries
 
-Use the official app-server interface. The default transport is stdio with newline-delimited JSON messages. The Rust side should own the child process and its stdin/stdout pipes; the frontend should receive typed events through Tauri events.
+The app cannot read the active ChatGPT account conversation automatically. Automatic account-level handoff requires a separate supported integration and authentication; this build intentionally uses explicit paste/copy.
 
-1. Start `codex app-server --listen stdio://` as a child process.
-2. Send the documented initialization request and then the initialized notification.
-3. Maintain request IDs and correlate responses.
-4. Parse each stdout line as a protocol message; keep stderr separate for diagnostics.
-5. Stream notifications to the frontend.
-6. Handle process exit, restart, cancellation, and malformed messages without hanging the UI.
+Workspace browsing is read-only. Codex file and command operations are governed by the App Server sandbox and approval policy. The approval UI does not replace Codex's own security controls.
 
-Reference: https://learn.chatgpt.com/docs/app-server
+## Verification
 
-## Safety and privacy
-
-- Keep the process local; do not expose network ports by default.
-- Do not put secrets in frontend code or logs.
-- Limit filesystem access to the chosen workspace.
-- Present approvals clearly before sensitive operations.
-- Treat tool output and workspace files as untrusted data.
-
-## Later milestones
-
-- Project browser and read-only code viewer
-- Session list, event timeline, and diffs
-- Approval center and task controls
-- Opt-in ChatGPT bridge with explicit authentication and documented limitations
-- Android companion after secure pairing design and Linux desktop stability
+GitHub Actions is the Linux build check for this commit. Test on Linux Mint with a locally installed Codex CLI before calling the release fully verified.
