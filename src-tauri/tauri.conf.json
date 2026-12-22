@@ -27,7 +27,7 @@
     }
   },
   "bundle": {
-    "active": false,
-    "targets": "all"
+    "active": true,
+    "targets": ["appimage", "deb"]
   }
 }
